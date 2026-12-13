@@ -3,6 +3,9 @@
 
   const menuButton = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('#main-nav');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionAvailable = typeof window.Motion?.animate === 'function';
+
   menuButton?.addEventListener('click', () => {
     const open = navigation.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(open));
@@ -13,13 +16,7 @@
     menuButton?.setAttribute('aria-expanded', 'false');
   }));
 
-  const titles = {
-    overview: 'La journée d’Aya',
-    history: 'Les trajets d’Aya',
-    zones: 'Les zones de confiance',
-    apps: 'Le temps d’écran'
-  };
-
+  const titles = { overview: 'La journée d’Aya', history: 'Les trajets d’Aya', zones: 'Les zones de confiance', apps: 'Le temps d’écran' };
   function showPanel(name) {
     if (!titles[name]) return;
     document.querySelectorAll('.demo-panel').forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${name}`));
@@ -31,18 +28,26 @@
     const title = document.querySelector('#panel-title');
     if (title) title.textContent = titles[name];
   }
-
   document.querySelectorAll('[data-panel]').forEach((button) => button.addEventListener('click', () => showPanel(button.dataset.panel)));
   document.querySelectorAll('[data-open]').forEach((button) => button.addEventListener('click', () => showPanel(button.dataset.open)));
-  document.querySelector('.refresh-demo')?.addEventListener('click', (event) => {
-    const button = event.currentTarget;
-    button.textContent = '✓ À jour';
-    button.disabled = true;
-    window.setTimeout(() => {
-      button.innerHTML = '↻ <span>Actualiser</span>';
-      button.disabled = false;
-    }, 1300);
-  });
+
+  // Entrées séquencées avec Motion. Sans JS ou avec réduction des mouvements,
+  // le contenu reste visible et n'est jamais masqué par une animation en attente.
+  if (motionAvailable && !reducedMotion) {
+    const { animate, inView, stagger } = window.Motion;
+    animate('.hero-copy > *', { opacity: [0, 1], transform: ['translateY(20px)', 'translateY(0px)'] }, { duration: .65, delay: stagger(.1), ease: 'easeOut' });
+    animate('.phone-frame', { opacity: [0, 1], transform: ['rotate(-2deg) translateY(22px)', 'rotate(2deg) translateY(0px)'] }, { duration: .85, delay: .15, ease: 'easeOut' });
+    animate('.float-note', { opacity: [0, 1], scale: [.84, 1] }, { duration: .45, delay: stagger(.14, { start: .65 }) });
+    const reveal = (selector, offset = 18) => {
+      inView(selector, (element) => {
+        animate(element, { opacity: [0, 1], transform: [`translateY(${offset}px)`, 'translateY(0px)'] }, { duration: .5, ease: 'easeOut' });
+      }, { margin: '0px 0px -35px 0px' });
+    };
+    document.querySelectorAll('.section-heading, .feature, .steps li, .price-card, .accordion details, .how-grid > div, .faq-grid > div, .dashboard, .proof-strip p').forEach(reveal);
+    document.querySelectorAll('.quick-stats strong').forEach((element) => {
+      animate(element, { opacity: [0, 1], scale: [.8, 1] }, { duration: .55, delay: .8 });
+    });
+  }
 
   const dialog = document.querySelector('#payment-dialog');
   document.querySelectorAll('.plan-button').forEach((button) => button.addEventListener('click', () => {
@@ -55,4 +60,95 @@
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
+
+  const path = document.querySelector('#aya-route');
+  const marker = document.querySelector('#live-child');
+  const location = document.querySelector('#demo-location');
+  const syncTime = document.querySelector('#demo-sync-time');
+  const sceneLabel = document.querySelector('#demo-scene-label');
+  const playButton = document.querySelector('#demo-play');
+  let routeAnimation = null;
+  let paused = false;
+  let playing = false;
+  let pendingScene = null;
+
+  function pointAt(progress) {
+    if (!path || !marker) return;
+    const length = path.getTotalLength();
+    const p = path.getPointAtLength(Math.max(0, Math.min(1, progress)) * length);
+    marker.style.opacity = '1';
+    marker.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`);
+    return p;
+  }
+
+  function updateDemo(progress) {
+    pointAt(progress);
+    const labels = progress < .12 ? 'Aya quitte la maison' : progress < .82 ? 'Aya est en route vers l’école' : 'Aya arrive à l’école';
+    if (sceneLabel) sceneLabel.textContent = labels;
+    if (location) {
+      const title = progress < .82 ? (progress < .12 ? ' Maison, Cocody' : ' En route vers l’école') : ' École Les Papillons';
+      if (!location.textContent.includes(title)) location.innerHTML = `<span class="presence"></span>${title}`;
+      if (syncTime) syncTime.textContent = progress < .82 ? 'Trajet en cours · mise à jour à l’instant' : 'Cocody · arrivée à l’instant';
+    }
+  }
+
+  function replayRoute() {
+    if (!path || !marker || playing || reducedMotion) {
+      if (reducedMotion) { pointAt(1); if (sceneLabel) sceneLabel.textContent = 'Aya est arrivée à l’école'; }
+      return;
+    }
+    playing = true;
+    paused = false;
+    updatePlayButton();
+    updateDemo(0);
+    if (!motionAvailable) { updateDemo(1); playing = false; return; }
+    routeAnimation = window.Motion.animate(0, 1, {
+      duration: 9,
+      ease: 'linear',
+      onUpdate: updateDemo,
+      onComplete: () => {
+        playing = false;
+        if (sceneLabel) sceneLabel.textContent = 'Aya est à l’école · trajet terminé';
+        pendingScene = window.setTimeout(() => { if (!paused && !document.hidden) replayRoute(); }, 13000);
+      }
+    });
+  }
+
+  function updatePlayButton() {
+    if (!playButton) return;
+    playButton.innerHTML = paused ? '▶ <span>Reprendre</span>' : 'Ⅱ <span>Pause</span>';
+    playButton.setAttribute('aria-label', paused ? 'Reprendre la simulation' : 'Mettre la simulation en pause');
+    playButton.setAttribute('aria-pressed', String(paused));
+  }
+
+  function togglePause() {
+    paused = !paused;
+    if (paused) {
+      if (pendingScene) { window.clearTimeout(pendingScene); pendingScene = null; }
+      routeAnimation?.pause();
+    } else if (playing) routeAnimation?.resume();
+    else replayRoute();
+    updatePlayButton();
+  }
+  playButton?.addEventListener('click', togglePause);
+  document.querySelector('#replay-route')?.addEventListener('click', () => {
+    routeAnimation?.stop();
+    if (pendingScene) window.clearTimeout(pendingScene);
+    playing = false;
+    paused = false;
+    replayRoute();
+  });
+  document.querySelector('.refresh-demo')?.addEventListener('click', (event) => {
+    const button = event.currentTarget;
+    button.textContent = '✓ À jour';
+    button.disabled = true;
+    window.setTimeout(() => { button.innerHTML = '↻ <span>Actualiser</span>'; button.disabled = false; }, 1200);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) routeAnimation?.pause();
+    else if (!paused) routeAnimation?.resume();
+  });
+  if (motionAvailable && !reducedMotion && path) {
+    window.Motion.inView('#demo-map', () => { replayRoute(); }, { margin: '0px 0px -50px 0px' });
+  } else if (path) pointAt(1);
 })();
