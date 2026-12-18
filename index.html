@@ -128,6 +128,40 @@
               <div class="demo-live-notice" aria-live="polite"><span class="presence"></span><span id="demo-scene-label">Aya quitte la maison</span><button type="button" id="replay-route">Rejouer ↗</button></div>
               <div class="summary-row"><div><small>DERNIÈRE POSITION</small><strong id="demo-location"><span class="presence"></span> École Les Papillons</strong><span id="demo-sync-time">Cocody · il y a 3 min</span></div><div><small>BATTERIE</small><strong>78 %</strong><span class="green-text">Suffisante pour la journée</span></div><div><small>TEMPS D’ÉCRAN</small><strong>1 h 24</strong><span>5 applications utilisées</span></div></div>
               <div class="overview-grid"><div class="demo-map" id="demo-map"><div id="traka-map" aria-label="Carte réelle OpenStreetMap du trajet d’Aya à Cocody" role="application"></div><span class="map-chip">Aujourd’hui · 2,4 km</span><span class="demo-map-credit">© OpenStreetMap</span></div><div class="timeline-card"><div class="card-heading"><h4>Les moments clés</h4><button type="button" data-open="history">Tout voir →</button></div><ol class="timeline"><li><time>07:18</time><span class="timeline-dot start"></span><div><strong>Départ de la maison</strong><small>Cocody Riviera</small></div></li><li><time>07:52</time><span class="timeline-dot"></span><div><strong>Arrivée à l’école</strong><small>Entrée dans la zone École</small></div></li><li><time>12:04</time><span class="timeline-dot neutral"></span><div><strong>28 min sur WhatsApp</strong><small>Pause déjeuner</small></div></li><li><time>16:40</time><span class="timeline-dot end"></span><div><strong>Retour à la maison</strong><small>Trajet terminé · 18 min</small></div></li></ol></div></div>
+              </div>
+              <div class="overview-widgets">
+                <div class="device-card">
+                  <h4>Temps d’écran de la semaine</h4>
+                  <div class="chart-meta"><strong>1 h 24</strong><span class="trend">12 min <b>moins qu’hier</b></span></div>
+                  <div class="week-chart" role="img" aria-label="Temps d’écran par jour de la semaine : données fictives">
+                    <div class="wc-col"><div class="wc-bar"><i style="height:18%;background:#4285F4"></i><i style="height:8%;background:#FF9900"></i><i style="height:22%;background:#20D42F"></i></div><span class="wc-day">S</span></div>
+                    <div class="wc-col"><div class="wc-bar"><i style="height:30%;background:#4285F4"></i><i style="height:12%;background:#FF9900"></i><i style="height:5%;background:#F9461F"></i><i style="height:34%;background:#20D42F"></i></div><span class="wc-day">M</span></div>
+                    <div class="wc-col"><div class="wc-bar"><i style="height:24%;background:#4285F4"></i><i style="height:9%;background:#00F7F7"></i><i style="height:30%;background:#20D42F"></i></div><span class="wc-day">M</span></div>
+                    <div class="wc-col"><div class="wc-bar"><i style="height:38%;background:#4285F4"></i><i style="height:14%;background:#FF9900"></i><i style="height:7%;background:#F9461F"></i><i style="height:41%;background:#20D42F"></i></div><span class="wc-day today">J</span></div>
+                    <div class="wc-col"><div class="wc-bar"><i style="height:26%;background:#4285F4"></i><i style="height:10%;background:#00F7F7"></i><i style="height:28%;background:#20D42F"></i></div><span class="wc-day">V</span></div>
+                    <div class="wc-col"><div class="wc-bar"><i style="height:44%;background:#4285F4"></i><i style="height:16%;background:#FF9900"></i><i style="height:9%;background:#F9461F"></i><i style="height:52%;background:#20D42F"></i></div><span class="wc-day">S</span></div>
+                    <div class="wc-col"><div class="wc-bar"><i style="height:20%;background:#4285F4"></i><i style="height:8%;background:#00F7F7"></i><i style="height:24%;background:#20D42F"></i></div><span class="wc-day">D</span></div>
+                  </div>
+                </div>
+                <div class="device-card">
+                  <h4>Informations sur l’appareil d’Aya</h4>
+                  <div class="device-row"><img src="assets/img/avatars/aya.jpg" alt="" width="26" height="26" class="avatar-img" style="width:26px;height:26px"> Tecno CAMON 17 <small>· Android 11</small><span class="toggle on" role="switch" aria-checked="true" aria-label="Connexion activée (démo)"></span></div>
+                  <ul class="device-specs">
+                    <li>Batterie <b>78 %</b></li>
+                    <li>Réseau <b>Orange CI · On</b></li>
+                    <li>IMEI <b>358 472 916 044 321</b></li>
+                    <li>Dernière sauvegarde <b>aujourd’hui · 14:55</b></li>
+                    <li>Taille des données <b>1,68 Go</b></li>
+                  </ul>
+                </div>
+                <div class="device-card">
+                  <h4>Compte</h4>
+                  <div class="sub-row"><span>Formule :</span><b>Plan de 2 mois</b></div>
+                  <div class="sub-row"><span>Renouvellement auto :</span><span class="toggle on" role="switch" aria-checked="true" aria-label="Renouvellement automatique (démo)"></span></div>
+                  <div class="sub-row"><span>Date d’expiration :</span><b>12 février · 14:28</b></div>
+                  <div class="sub-row"><span>Paiement :</span><b>Orange Money · à l’ouverture</b></div>
+                </div>
+              </div>
             </div>
             <div class="demo-panel" id="panel-messages">
               <div class="panel-block-header"><h4>Messages</h4><span>15 messages · Aujourd’hui</span></div>
@@ -150,37 +184,44 @@
               </div>
             </div>
             <div class="demo-panel" id="panel-calls">
-              <div class="panel-block-header"><h4>Appels</h4><span>20 appels · 7 derniers jours</span></div>
+              <div class="panel-block-header"><h4>Appels</h4><span>20 appels enregistrés</span></div>
+              <div class="call-tabs" role="group" aria-label="Filtrer les appels">
+                <button class="active" data-call="all" aria-pressed="true">Tous les appels</button>
+                <button data-call="missed" aria-pressed="false">Manqués</button>
+                <button data-call="in" aria-pressed="false">Entrants</button>
+                <button data-call="out" aria-pressed="false">Sortants</button>
+              </div>
+              <div class="call-date-range" aria-label="Période fictive"><span>2026-12-11</span>~<span>2026-12-18</span> 🗓</div>
               <ul class="call-log">
-                <li data-range="today"><span class="call-dir in">↓</span><div><strong>Maman</strong><small>Entrant · aujourd’hui 19:04</small></div><time>12 min</time></li>
-                <li data-range="today"><span class="call-dir out">↑</span><div><strong>Karim Diallo</strong><small>Sortant · aujourd’hui 15:47</small></div><time>3 min</time></li>
-                <li data-range="week"><span class="call-dir out">↑</span><div><strong>Papa</strong><small>Sortant · hier 18:22</small></div><time>8 min</time></li>
-                <li data-range="week"><span class="call-dir missed">✕</span><div><strong>Numéro inconnu</strong><small>Manqué · hier 11:05</small></div><time>—</time></li>
-                <li data-range="week"><span class="call-dir in">↓</span><div><strong>Tata Adjoua</strong><small>Entrant · dimanche 14:12</small></div><time>21 min</time></li>
-                <li data-range="all"><span class="call-dir out">↑</span><div><strong>Maître Diallo</strong><small>Sortant · 04/12 17:30</small></div><time>2 min</time></li>
+                <li data-range="today" data-dir="in"><span class="call-dir in">↓</span><div><strong>Maman</strong><small>Entrant · aujourd’hui 19:04</small></div><time>00:12:00</time></li>
+                <li data-range="today" data-dir="out"><span class="call-dir out">↑</span><div><strong>Karim Diallo</strong><small>Sortant · aujourd’hui 15:47</small></div><time>00:03:00</time></li>
+                <li data-range="week" data-dir="out"><span class="call-dir out">↑</span><div><strong>Papa</strong><small>Sortant · hier 18:22</small></div><time>00:08:00</time></li>
+                <li data-range="week" data-dir="missed"><span class="call-dir missed">✕</span><div><strong>Numéro inconnu</strong><small>Manqué · hier 11:05</small></div><time>00:00:00</time></li>
+                <li data-range="week" data-dir="in"><span class="call-dir in">↓</span><div><strong>Tata Adjoua</strong><small>Entrant · dimanche 14:12</small></div><time>00:21:00</time></li>
+                <li data-range="all" data-dir="out"><span class="call-dir out">↑</span><div><strong>Maître Diallo</strong><small>Sortant · 04/12 17:30</small></div><time>00:02:00</time></li>
               </ul>
               <div class="empty-map-note">✆ &nbsp; Numéros et durées affichés sont fictifs : aucun appel réel n’est analysé.</div>
             </div>
             <div class="demo-panel" id="panel-photos">
               <div class="panel-block-header"><h4>Photos</h4><span>8 nouvelles photos · Aujourd’hui</span></div>
               <div class="photo-grid">
-                <figure data-range="today"><img src="assets/img/scenes/foot.jpg" alt="Photo d’illustration libre de droit : terrain de foot"><figcaption><strong>Terrain du quartier</strong><small>13 déc. · 15:32</small></figcaption></figure>
-                <figure data-range="today"><img src="assets/img/scenes/parc.jpg" alt="Photo d’illustration libre de droit : parc du Banco"><figcaption><strong>Parc du Banco</strong><small>13 déc. · 15:58</small></figcaption></figure>
-                <figure data-range="week"><img src="assets/img/scenes/lagune.jpg" alt="Photo d’illustration libre de droit : lagune Ébrié"><figcaption><strong>Lagune Ébrié</strong><small>12 déc. · 17:10</small></figcaption></figure>
-                <figure data-range="week"><img src="assets/img/scenes/marche.jpg" alt="Photo d’illustration libre de droit : marché de Treichville"><figcaption><strong>Marché de Treichville</strong><small>11 déc. · 10:24</small></figcaption></figure>
-                <figure data-range="week"><img src="assets/img/scenes/ecole.jpg" alt="Photo d’illustration libre de droit : école Les Papillons"><figcaption><strong>École Les Papillons</strong><small>10 déc. · 07:55</small></figcaption></figure>
-                <figure data-range="week"><img src="assets/img/scenes/plage.jpg" alt="Photo d’illustration libre de droit : plage de Grand-Bassam"><figcaption><strong>Plage de Grand-Bassam</strong><small>9 déc. · 16:40</small></figcaption></figure>
-                <figure data-range="all"><img src="assets/img/scenes/stade.jpg" alt="Photo d’illustration libre de droit : stade de foot"><figcaption><strong>Stade Félix-H.Boigny</strong><small>30 nov. · 15:02</small></figcaption></figure>
-                <figure data-range="all"><img src="assets/img/scenes/zoo.jpg" alt="Photo d’illustration libre de droit : zoo d’Abidjan"><figcaption><strong>Zoo d’Abidjan</strong><small>22 nov. · 11:18</small></figcaption></figure>
+                <figure data-range="today"><img src="assets/img/scenes/foot.jpg" alt="Photo d’illustration libre de droit : terrain de foot"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>Terrain du quartier</strong><small>13 déc. · 15:32</small></figcaption></figure>
+                <figure data-range="today"><img src="assets/img/scenes/parc.jpg" alt="Photo d’illustration libre de droit : parc du Banco"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>Parc du Banco</strong><small>13 déc. · 15:58</small></figcaption></figure>
+                <figure data-range="week"><img src="assets/img/scenes/lagune.jpg" alt="Photo d’illustration libre de droit : lagune Ébrié"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>Lagune Ébrié</strong><small>12 déc. · 17:10</small></figcaption></figure>
+                <figure data-range="week"><img src="assets/img/scenes/marche.jpg" alt="Photo d’illustration libre de droit : marché de Treichville"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>Marché de Treichville</strong><small>11 déc. · 10:24</small></figcaption></figure>
+                <figure data-range="week"><img src="assets/img/scenes/ecole.jpg" alt="Photo d’illustration libre de droit : école Les Papillons"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>École Les Papillons</strong><small>10 déc. · 07:55</small></figcaption></figure>
+                <figure data-range="week"><img src="assets/img/scenes/plage.jpg" alt="Photo d’illustration libre de droit : plage de Grand-Bassam"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>Plage de Grand-Bassam</strong><small>9 déc. · 16:40</small></figcaption></figure>
+                <figure data-range="all"><img src="assets/img/scenes/stade.jpg" alt="Photo d’illustration libre de droit : stade de foot"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>Stade Félix-H.Boigny</strong><small>30 nov. · 15:02</small></figcaption></figure>
+                <figure data-range="all"><img src="assets/img/scenes/zoo.jpg" alt="Photo d’illustration libre de droit : zoo d’Abidjan"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>Zoo d’Abidjan</strong><small>22 nov. · 11:18</small></figcaption></figure>
               </div>
               <div class="empty-map-note">▣ &nbsp; Les visuels sont des illustrations SVG inventées : aucune vraie photo n’est utilisée.</div>
             </div>
             <div class="demo-panel" id="panel-gps">
               <div class="panel-block-header"><h4>Emplacements</h4><span>30 positions · Aujourd’hui</span></div>
               <ol class="gps-list">
-                <li data-range="today"><span class="gps-index">1</span><div><strong>École Les Papillons, Cocody</strong><small>16:40 · Précision GPS 12 m</small></div><span class="gps-badge">Zone de confiance</span></li>
-                <li data-range="today"><span class="gps-index">2</span><div><strong>Cocody Riviera Palmeraie</strong><small>16:58 · Précision GPS 8 m</small></div><span class="gps-badge">Zone de confiance</span></li>
-                <li data-range="today"><span class="gps-index">3</span><div><strong>Arrêt de bus Riviera 3</strong><small>07:44 · Précision GPS 18 m</small></div><span class="gps-badge plain">Trajet</span></li>
+                <li data-range="today"><span class="gps-index">1</span><div><strong>École Les Papillons, Cocody</strong><small>16:40 · Précision GPS 12 m</small></div><span class="gps-badge">Zone de confiance</span><span class="gps-photos"><img src="assets/img/scenes/ecole.jpg" alt="Illustration du lieu"><img src="assets/img/scenes/parc.jpg" alt="Illustration du lieu"></span></li>
+                <li data-range="today"><span class="gps-index">2</span><div><strong>Cocody Riviera Palmeraie</strong><small>16:58 · Précision GPS 8 m</small></div><span class="gps-badge">Zone de confiance</span><span class="gps-photos"><img src="assets/img/scenes/lagune.jpg" alt="Illustration du lieu"><img src="assets/img/scenes/marche.jpg" alt="Illustration du lieu"></span></li>
+                <li data-range="today"><span class="gps-index">3</span><div><strong>Arrêt de bus Riviera 3</strong><small>07:44 · Précision GPS 18 m</small></div><span class="gps-badge plain">Trajet</span><span class="gps-photos"><img src="assets/img/scenes/foot.jpg" alt="Illustration du lieu"></span></li>
                 <li data-range="today"><span class="gps-index">4</span><div><strong>Cour de l’école · récréation</strong><small>10:05 · Précision GPS 6 m</small></div><span class="gps-badge plain">Précis</span></li>
                 <li data-range="today"><span class="gps-index">5</span><div><strong>Cantine scolaire</strong><small>12:04 · Précision GPS 14 m</small></div><span class="gps-badge plain">Précis</span></li>
                 <li data-range="week"><span class="gps-index">6</span><div><strong>Bibliothèque municipale de Cocody</strong><small>hier · 15:30</small></div><span class="gps-badge plain">Visite</span></li>
@@ -191,22 +232,35 @@
               </ol>
             </div>
             <div class="demo-panel" id="panel-whatsapp">
-              <div class="panel-block-header"><h4>WhatsApp</h4><span>16 messages · Groupe « Les Papillons CM2 »</span></div>
-              <div class="chat-preview">
-                <header><img class="avatar-img" src="assets/img/avatars/copine.jpg" alt="Photo d’illustration libre de droit : classe de CM2"><div><strong>Les Papillons CM2</strong><small>Karim, Fatou, Ethan, Aya et 2 autres</small></div><span class="chat-flag">Fictif</span></header>
-                <div class="chat-bubbles">
-                  <div class="bubble them"><strong>Karim</strong>Le contrôle de maths, c’est demain ou jeudi ?<time>16:20</time></div>
-                  <div class="bubble them"><strong>Fatou</strong>Demain ! J’ai fait un résumé des tables, je le donne à la récré.<time>16:24</time></div>
-                  <div class="bubble me">Merci Fatou 🙏 Je révise ce soir.<time>16:26</time></div>
-                  <div class="bubble them"><strong>Ethan</strong>Qui vient au match samedi ? L’entraîneur attend 8 joueurs.<time>16:31</time></div>
-                  <div class="bubble me">Moi ! Je confirme dès que papa dit oui.<time>16:33</time></div>
-                  <div class="bubble them"><strong>Maître Diallo</strong>Rappel : sortie au parc du Banco vendredi. Apportez une gourde et un chapeau.<time>18:02</time></div>
+              <div class="panel-block-header"><h4>WhatsApp</h4><span>16 messages · 7 derniers jours</span></div>
+              <div class="wa-list" role="list" aria-label="Discussions WhatsApp fictives">
+                <button type="button" class="wa-thread active" data-thread="groupe"><img class="avatar-img" src="assets/img/avatars/copine.jpg" alt="Photo d’illustration libre de droit"><div><strong>Les Papillons CM2</strong><p>Karim : Le contrôle de maths, c’est demain…</p></div><span class="wa-time">16:20<span class="wa-unread">3</span></span></button>
+                <button type="button" class="wa-thread" data-thread="fatou"><img class="avatar-img" src="assets/img/avatars/fatou.jpg" alt="Photo d’illustration libre de droit"><div><strong>Fatou Amani</strong><p>J’ai fini le résumé des tables 📚</p></div><span class="wa-time">hier</span></button>
+                <button type="button" class="wa-thread" data-thread="karim"><img class="avatar-img" src="assets/img/avatars/karim.jpg" alt="Photo d’illustration libre de droit"><div><strong>Karim Diallo</strong><p>On se retrouve au foot à 16 h ?</p></div><span class="wa-time">dim.</span></button>
+                <button type="button" class="wa-thread" data-thread="maitre"><img class="avatar-img" src="assets/img/avatars/maitre.jpg" alt="Photo d’illustration libre de droit"><div><strong>Maître Diallo</strong><p>Rappel : sortie au parc du Banco vendredi.</p></div><span class="wa-time">08/12</span></button>
+              </div>
+              <div class="wa-chat">
+                <div class="wa-chat-header"><img class="avatar-img" id="wa-avatar" src="assets/img/avatars/copine.jpg" alt=""><div><strong id="wa-title">Les Papillons CM2</strong><small id="wa-sub">Karim, Fatou, Ethan, Aya et 2 autres</small></div><span class="chat-flag">Fictif</span></div>
+                <div class="wa-bubbles" id="wa-bubbles">
+                  <span class="wa-day">AUJOURD’HUI</span>
+                  <div class="wa-bubble them"><span class="wa-sender">Karim</span>Le contrôle de maths, c’est demain ou jeudi ?<time>16:20</time></div>
+                  <div class="wa-bubble them"><span class="wa-sender">Fatou</span>Demain ! J’ai fait un résumé des tables, je le donne à la récré.<time>16:24</time></div>
+                  <div class="wa-bubble me">Merci Fatou 🙏 Je révise ce soir.<time>16:26 ✓✓</time></div>
+                  <div class="wa-bubble them"><span class="wa-sender">Ethan</span>Qui vient au match samedi ? L’entraîneur attend 8 joueurs.<time>16:31</time></div>
+                  <div class="wa-bubble me">Moi ! Je confirme dès que papa dit oui.<time>16:33 ✓✓</time></div>
+                  <div class="wa-bubble them"><span class="wa-sender">Maître Diallo</span>Rappel : sortie au parc du Banco vendredi. Apportez une gourde et un chapeau.<time>18:02</time></div>
                 </div>
               </div>
               <div class="empty-map-note">✆ &nbsp; Conversation fictive entre élèves : aucun message réel n’est lu ni transmis.</div>
             </div>
             <div class="demo-panel" id="panel-youtube">
               <div class="panel-block-header"><h4>YouTube</h4><span>25 vidéos · 7 derniers jours</span></div>
+              <div class="yt-date"><strong>Aujourd’hui · 13 décembre</strong><button type="button">Voir l’historique →</button></div>
+              <div class="yt-shorts" aria-label="Shorts regardés (fictifs)">
+                <figure><span class="shorts-flag">Shorts</span><img src="assets/img/scenes/foot.jpg" alt="Short fictif : football"><figcaption>But incroyable des Éléphants !<small>1,2 M vues</small></figcaption></figure>
+                <figure><span class="shorts-flag">Shorts</span><img src="assets/img/scenes/cuisine.jpg" alt="Short fictif : recette"><figcaption>Le gâteau de manioc express<small>840 k vues</small></figcaption></figure>
+                <figure><span class="shorts-flag">Shorts</span><img src="assets/img/scenes/parc.jpg" alt="Short fictif : nature"><figcaption>Le parc du Banco en 30 s<small>510 k vues</small></figcaption></figure>
+              </div>
               <ul class="video-list">
                 <li data-range="today"><span class="video-thumb yt">▶</span><div><strong>Les Éléphants : les plus beaux buts</strong><small>Football CI · 6 min</small></div><time>17:10</time></li>
                 <li data-range="today"><span class="video-thumb yt">▶</span><div><strong>Fabriquer une fusée en papier</strong><small>Bricolage Junior · 9 min</small></div><time>16:55</time></li>
@@ -231,12 +285,12 @@
             <div class="demo-panel" id="panel-instagram">
               <div class="panel-block-header"><h4>Instagram</h4><span>12 publications vues · 3 comptes suivis</span></div>
               <div class="ig-grid">
-                <figure data-range="today"><img src="assets/img/scenes/ecole.jpg" alt="Photo d’illustration libre de droit : tables de multiplication"><figcaption><strong>@devoirsfaciles</strong><small>vu à 16:50</small></figcaption></figure>
-                <figure data-range="today"><img src="assets/img/scenes/stade.jpg" alt="Photo d’illustration libre de droit : but des Éléphants"><figcaption><strong>@football225</strong><small>vu à 17:12</small></figcaption></figure>
-                <figure data-range="week"><img src="assets/img/scenes/parc.jpg" alt="Photo d’illustration libre de droit : parc du Banco"><figcaption><strong>@cotedivoire.decouverte</strong><small>vu à 18:22</small></figcaption></figure>
-                <figure data-range="week"><img src="assets/img/scenes/cuisine.jpg" alt="Photo d’illustration libre de droit : attiéké poisson"><figcaption><strong>@gourmandise225</strong><small>vu à 12:35</small></figcaption></figure>
-                <figure data-range="week"><img src="assets/img/scenes/zoo.jpg" alt="Photo d’illustration libre de droit : bébé éléphant"><figcaption><strong>@animauxdelagune</strong><small>vu à 19:00</small></figcaption></figure>
-                <figure data-range="all"><img src="assets/img/scenes/stade.jpg" alt="Photo d’illustration libre de droit : maillot des Éléphants"><figcaption><strong>@les-éléphants.ci</strong><small>vu le 30/11</small></figcaption></figure>
+                <figure data-range="today"><img src="assets/img/scenes/ecole.jpg" alt="Photo d’illustration libre de droit : tables de multiplication"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>@devoirsfaciles</strong><small>vu à 16:50</small></figcaption></figure>
+                <figure data-range="today"><img src="assets/img/scenes/stade.jpg" alt="Photo d’illustration libre de droit : but des Éléphants"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>@football225</strong><small>vu à 17:12</small></figcaption></figure>
+                <figure data-range="week"><img src="assets/img/scenes/parc.jpg" alt="Photo d’illustration libre de droit : parc du Banco"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>@cotedivoire.decouverte</strong><small>vu à 18:22</small></figcaption></figure>
+                <figure data-range="week"><img src="assets/img/scenes/cuisine.jpg" alt="Photo d’illustration libre de droit : attiéké poisson"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>@gourmandise225</strong><small>vu à 12:35</small></figcaption></figure>
+                <figure data-range="week"><img src="assets/img/scenes/zoo.jpg" alt="Photo d’illustration libre de droit : bébé éléphant"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>@animauxdelagune</strong><small>vu à 19:00</small></figcaption></figure>
+                <figure data-range="all"><img src="assets/img/scenes/stade.jpg" alt="Photo d’illustration libre de droit : maillot des Éléphants"><button class="dl-btn" type="button" aria-label="Télécharger la photo (démo)">↓</button><figcaption><strong>@les-éléphants.ci</strong><small>vu le 30/11</small></figcaption></figure>
               </div>
             </div>
             <div class="demo-panel" id="panel-chrome">

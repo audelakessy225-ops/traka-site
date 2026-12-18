@@ -115,3 +115,87 @@
 @media (max-width:820px){.photo-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:540px){.photo-grid{grid-template-columns:1fr}}
 #traka-map{position:absolute;inset:0;z-index:1;background:#dfe8e2}
+
+/* ====== DEMO V2.2 — fidélité Spyx accrue ====== */
+/* Graphique à barres hebdo (S M T W T F S) */
+.week-chart{display:flex;align-items:flex-end;gap:14px;height:150px;padding:10px 6px 0;position:relative}
+.week-chart .wc-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;height:100%}
+.week-chart .wc-bar{width:14px;display:flex;flex-direction:column;justify-content:flex-end;flex:1;border-radius:3px 3px 2px 2px;overflow:hidden}
+.week-chart .wc-bar i{display:block;width:100%}
+.week-chart .wc-day{font-size:9px;color:#8a998f;padding:2px 5px;border-radius:50%}
+.week-chart .wc-day.today{background:#c9d8cf;color:var(--forest);font-weight:700}
+.chart-meta{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.chart-meta strong{font-size:20px;color:var(--forest);letter-spacing:-.5px}
+.chart-meta .trend{font-size:10px;color:var(--muted)}
+.chart-meta .trend b{color:var(--green);font-weight:700}
+/* Carte informations appareil */
+.device-card{background:#fff;border:1px solid #e3e9e3;border-radius:14px;padding:18px;margin-top:13px}
+.device-card h4{margin:0 0 13px;font-size:13px}
+.device-row{display:flex;align-items:center;gap:10px;background:#f6f8f5;border-radius:10px;padding:10px 12px;margin-bottom:9px;font-size:11px;font-weight:600}
+.device-row small{font-weight:500;color:var(--muted)}
+.device-specs{display:flex;flex-direction:column;gap:9px;margin-top:12px;font-size:10px;color:#7d8e86}
+.device-specs li{display:flex;justify-content:space-between;list-style:none}
+.device-specs li b{color:var(--ink);font-weight:700}
+.toggle{position:relative;width:34px;height:19px;border-radius:20px;background:#cbd6cf;display:inline-block;flex:none}
+.toggle:after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.toggle.on{background:var(--green)}
+.toggle.on:after{left:17px}
+.sub-row{display:flex;justify-content:space-between;align-items:center;margin:9px 0;font-size:11px;color:var(--muted)}
+.sub-row b{color:var(--ink)}
+/* Onglets module appels */
+.call-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.call-tabs button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer}
+.call-tabs button.active{background:#e8f1ec;color:var(--green);border-color:#b2d6c2}
+.call-date-range{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--muted);margin-bottom:13px}
+.call-date-range span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600;color:var(--ink)}
+/* Photos : lieu + date + download */
+.photo-grid figure{position:relative}
+.photo-grid figcaption{display:flex;flex-direction:column;gap:3px;position:relative}
+.photo-grid figcaption strong{font-size:10px}
+.photo-grid figcaption small{font-size:9px}
+.photo-grid .dl-btn{position:absolute;right:8px;top:6px;width:22px;height:22px;border:0;border-radius:7px;background:#e8f1ec;color:var(--green);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+/* Discussions WhatsApp cliquables */
+.wa-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.wa-list button{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e3e9e3;border-radius:12px;padding:11px 13px;cursor:pointer;text-align:left;transition:border-color .15s}
+.wa-list button:hover{border-color:#b2d6c2}
+.wa-list button.active{border-color:var(--green);background:#f2f8f4}
+.wa-list strong{font-size:12px;display:block}
+.wa-list p{font-size:10px;color:var(--muted);margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-list .wa-time{margin-left:auto;font-size:9px;color:var(--muted);flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.wa-list .wa-unread{background:var(--green);color:#fff;border-radius:50%;min-width:15px;height:15px;font-size:8px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.wa-chat-header{display:flex;align-items:center;gap:11px;padding:11px 15px;background:#075E54;color:#fff}
+.wa-chat-header .avatar-img{border:2px solid #ffffff55}
+.wa-chat-header strong{font-size:12px;display:block}
+.wa-chat-header small{font-size:9px;color:#cfe8e2}
+/* Le chat wa utilise le style vert WhatsApp */
+.wa-bubbles{background:#ECE5DD;padding:15px 13px;min-height:240px;display:flex;flex-direction:column;gap:8px}
+.wa-bubble{max-width:80%;padding:8px 11px;border-radius:10px;font-size:11px;line-height:1.5;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wa-bubble.them{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.wa-bubble.me{align-self:flex-end;background:#DCF8C6;border-top-right-radius:2px}
+.wa-bubble time{display:block;font-size:8px;color:#8696a0;text-align:right;margin-top:3px}
+.wa-bubble .wa-sender{font-weight:800;font-size:10px;color:#06cf9c;display:block;margin-bottom:2px}
+.wa-day{align-self:center;background:#fff;border-radius:7px;padding:3px 9px;font-size:8px;color:#8696a0;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+/* YouTube : date + shorts */
+.yt-date{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.yt-date strong{font-size:13px}
+.yt-date button{border:0;background:transparent;color:var(--green);font-size:10px;font-weight:800;cursor:pointer}
+.yt-shorts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}
+.yt-shorts figure{margin:0;position:relative;border-radius:11px;overflow:hidden;border:1px solid #e3e9e3;background:#111}
+.yt-shorts img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;opacity:.92}
+.yt-shorts figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 8px 7px;color:#fff;font-size:9px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.yt-shorts figcaption small{display:block;font-size:8px;opacity:.8;margin-top:2px}
+.yt-shorts .shorts-flag{position:absolute;top:7px;left:7px;background:#ff0033;color:#fff;border-radius:6px;font-size:8px;font-weight:800;padding:2px 6px}
+/* GPS : vignettes photo par lieu */
+.gps-list li{flex-wrap:wrap}
+.gps-photos{display:flex;gap:5px;width:100%;padding:0 43px 2px 0}
+.gps-photos img{width:52px;height:38px;object-fit:cover;border-radius:7px;border:1px solid #e3e9e3}
+/* Compteur badge sur tuile */
+.app-tile b{font-size:9px;background:#ffffff26;border-radius:9px;padding:1px 7px;color:#fff}
+.dash-title-h4{font-size:14px;margin:0 0 4px}
+
+/* Responsive widgets overview */
+@media (max-width:1050px){.overview-widgets{grid-template-columns:1fr 1fr!important}}
+@media (max-width:820px){.overview-widgets{grid-template-columns:1fr!important}.wa-chat{border-radius:0 0 14px 14px}}
+@media (max-width:540px){.yt-shorts{grid-template-columns:repeat(3,1fr);gap:6px}.call-tabs button{padding:6px 9px;font-size:9px}.week-chart{height:120px}}
+
+.overview-widgets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:13px}

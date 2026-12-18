@@ -54,6 +54,71 @@
     });
   }));
 
+  // Onglets du journal d'appels (Tous / Manqués / Entrants / Sortants).
+  document.querySelectorAll('.call-tabs button').forEach((button) => button.addEventListener('click', () => {
+    document.querySelectorAll('.call-tabs button').forEach((other) => {
+      const selected = other === button;
+      other.classList.toggle('active', selected);
+      other.setAttribute('aria-pressed', String(selected));
+    });
+    const dir = button.dataset.call;
+    document.querySelectorAll('#panel-calls .call-log li').forEach((item) => {
+      item.style.display = (dir === 'all' || item.dataset.dir === dir) ? '' : 'none';
+    });
+  }));
+
+  // Discussions WhatsApp : changer la conversation affichée.
+  const waThreads = {
+    groupe: { title: 'Les Papillons CM2', sub: 'Karim, Fatou, Ethan, Aya et 2 autres', avatar: 'assets/img/avatars/copine.jpg', day: 'AUJOURD’HUI', msgs: [
+      { who: 'them', sender: 'Karim', text: 'Le contrôle de maths, c’est demain ou jeudi ?', time: '16:20' },
+      { who: 'them', sender: 'Fatou', text: 'Demain ! J’ai fait un résumé des tables, je le donne à la récré.', time: '16:24' },
+      { who: 'me', text: 'Merci Fatou 🙏 Je révise ce soir.', time: '16:26 ✓✓' },
+      { who: 'them', sender: 'Ethan', text: 'Qui vient au match samedi ? L’entraîneur attend 8 joueurs.', time: '16:31' },
+      { who: 'me', text: 'Moi ! Je confirme dès que papa dit oui.', time: '16:33 ✓✓' },
+      { who: 'them', sender: 'Maître Diallo', text: 'Rappel : sortie au parc du Banco vendredi. Apportez une gourde et un chapeau.', time: '18:02' }
+    ]},
+    fatou: { title: 'Fatou Amani', sub: 'en ligne', avatar: 'assets/img/avatars/fatou.jpg', day: 'HIER', msgs: [
+      { who: 'them', sender: null, text: 'Salit ! J’ai fini le résumé des tables 📚', time: '19:02' },
+      { who: 'me', text: 'Trop gentille ! Tu me le passes demain à la récré ?', time: '19:10 ✓✓' },
+      { who: 'them', sender: null, text: 'Oui, je l’apporte. Bon courage pour ce soir 😊', time: '19:12' }
+    ]},
+    karim: { title: 'Karim Diallo', sub: 'vu à 16:04', avatar: 'assets/img/avatars/karim.jpg', day: 'DIMANCHE', msgs: [
+      { who: 'them', sender: null, text: 'Salut Aya ! On joue au foot samedi, tu viens ?', time: '15:58' },
+      { who: 'me', text: 'Oui ! Je demande à maman ce soir.', time: '16:01 ✓✓' },
+      { who: 'them', sender: null, text: 'Cool 🙌 Apporte le ballon si tu peux.', time: '16:02' },
+      { who: 'me', text: 'D’accord, à samedi !', time: '16:04 ✓✓' }
+    ]},
+    maitre: { title: 'Maître Diallo', sub: 'École Les Papillons', avatar: 'assets/img/avatars/maitre.jpg', day: '08 DÉCEMBRE', msgs: [
+      { who: 'them', sender: null, text: 'Bonjour Aya, n’oublie pas la leçon de calcul pour demain.', time: '17:30' },
+      { who: 'me', text: 'Bien reçu, monsieur. Merci !', time: '17:45 ✓✓' }
+    ]}
+  };
+  document.querySelectorAll('.wa-thread').forEach((button) => button.addEventListener('click', () => {
+    const data = waThreads[button.dataset.thread];
+    if (!data) return;
+    document.querySelectorAll('.wa-thread').forEach((other) => other.classList.toggle('active', other === button));
+    const title = document.querySelector('#wa-title');
+    const sub = document.querySelector('#wa-sub');
+    const avatar = document.querySelector('#wa-avatar');
+    const bubbles = document.querySelector('#wa-bubbles');
+    if (title) title.textContent = data.title;
+    if (sub) sub.textContent = data.sub;
+    if (avatar) avatar.src = data.avatar;
+    if (bubbles) {
+      bubbles.innerHTML = '<span class="wa-day">' + data.day + '</span>' + data.msgs.map((m) =>
+        '<div class="wa-bubble ' + m.who + '">' + (m.sender ? '<span class="wa-sender">' + m.sender + '</span>' : '') + m.text + '<time>' + m.time + '</time></div>'
+      ).join('');
+    }
+  }));
+
+  // Boutons télécharger photos (démo) : simple confirmation locale.
+  document.querySelectorAll('.photo-grid .dl-btn').forEach((button) => button.addEventListener('click', () => {
+    const original = button.textContent;
+    button.textContent = '✓';
+    button.disabled = true;
+    window.setTimeout(() => { button.textContent = original; button.disabled = false; }, 900);
+  }));
+
   // Entrées séquencées avec Motion. Sans JS ou avec réduction des mouvements,
   // le contenu reste visible et n'est jamais masqué par une animation en attente.
   if (motionAvailable && !reducedMotion) {
