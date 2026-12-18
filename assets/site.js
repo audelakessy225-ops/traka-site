@@ -16,7 +16,8 @@
     menuButton?.setAttribute('aria-expanded', 'false');
   }));
 
-  const titles = { overview: 'La journée d’Aya', history: 'Les trajets d’Aya', zones: 'Les zones de confiance', apps: 'Le temps d’écran' };
+  const titles = { overview: 'La journée d’Aya', history: 'Les trajets d’Aya', zones: 'Les zones de confiance', apps: 'Le temps d’écran', messages: 'Les messages d’Aya', calls: 'Les appels d’Aya', photos: 'Les photos d’Aya', gps: 'Les emplacements d’Aya', whatsapp: 'WhatsApp d’Aya', instagram: 'Instagram d’Aya', youtube: 'YouTube d’Aya', tiktok: 'TikTok d’Aya', chrome: 'Le navigateur d’Aya' };
+  const panelSubtitle = { messages: '15 messages · Aujourd’hui', calls: '20 appels · 7 derniers jours', photos: '8 photos · nouvelles', gps: '30 positions · Aujourd’hui', whatsapp: 'Groupe « Les Papillons CM2 »', instagram: '12 publications vues', youtube: '25 vidéos · 7 jours', tiktok: '41 vidéos · 7 jours', chrome: '12 sites · 7 jours' };
   function showPanel(name) {
     if (!titles[name]) return;
     document.querySelectorAll('.demo-panel').forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${name}`));
@@ -27,9 +28,31 @@
     });
     const title = document.querySelector('#panel-title');
     if (title) title.textContent = titles[name];
+    document.querySelectorAll('.dash-sidebar .app-tile').forEach((tile) => tile.classList.toggle('active', tile.dataset.panel === name));
+    // Ré-applique le filtre de période au panneau qui vient d'apparaître.
+    const activeFilter = document.querySelector('.date-filter button.active');
+    if (activeFilter) {
+      const range = activeFilter.dataset.range;
+      document.querySelectorAll('.demo-panel.active [data-range]').forEach((item) => {
+        item.style.display = (range === 'all' || item.dataset.range === range) ? '' : 'none';
+      });
+    }
   }
   document.querySelectorAll('[data-panel]').forEach((button) => button.addEventListener('click', () => showPanel(button.dataset.panel)));
   document.querySelectorAll('[data-open]').forEach((button) => button.addEventListener('click', () => showPanel(button.dataset.open)));
+
+  // Filtre de période : filtre les listes affichées sans recharger la démo.
+  const dateFilter = document.querySelector('.date-filter');
+  dateFilter?.querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+    dateFilter.querySelectorAll('button').forEach((other) => {
+      other.classList.toggle('active', other === button);
+      other.setAttribute('aria-pressed', String(other === button));
+    });
+    const range = button.dataset.range;
+    document.querySelectorAll('.demo-panel.active [data-range]').forEach((item) => {
+      item.style.display = (range === 'all' || item.dataset.range === range) ? '' : 'none';
+    });
+  }));
 
   // Entrées séquencées avec Motion. Sans JS ou avec réduction des mouvements,
   // le contenu reste visible et n'est jamais masqué par une animation en attente.
