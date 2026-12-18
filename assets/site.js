@@ -84,50 +84,77 @@
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
 
-  const path = document.querySelector('#aya-route');
-  const marker = document.querySelector('#live-child');
+  // ----- Carte réelle (Leaflet + OpenStreetMap), trajet fictif à Cocody, Abidjan -----
+  const mapEl = document.querySelector('#traka-map');
   const location = document.querySelector('#demo-location');
   const syncTime = document.querySelector('#demo-sync-time');
   const sceneLabel = document.querySelector('#demo-scene-label');
   const playButton = document.querySelector('#demo-play');
-  let routeAnimation = null;
-  let paused = false;
-  let playing = false;
-  let pendingScene = null;
+  let map = null, liveMarker = null, trail = null;
+  let routeAnimation = null, paused = false, playing = false, pendingScene = null, mapReady = false;
+
+  // Trajet fictif : Riviera Palmeraie -> École Les Papillons (Cocody, Abidjan)
+  const ROUTE = [
+    [5.39042, -3.98655], [5.39210, -3.98470], [5.39355, -3.98285],
+    [5.39490, -3.98110], [5.39610, -3.97980], [5.39760, -3.97860],
+    [5.39900, -3.97710], [5.40040, -3.97550], [5.40160, -3.97400]
+  ];
+  const HOME = ROUTE[0], SCHOOL = ROUTE[ROUTE.length - 1];
+
+  function liveIcon() {
+    return window.L.divIcon({ className: '', html: '<div class="live-dot"><span></span></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
+  }
 
   function pointAt(progress) {
-    if (!path || !marker) return;
-    const length = path.getTotalLength();
-    const p = path.getPointAtLength(Math.max(0, Math.min(1, progress)) * length);
-    marker.style.opacity = '1';
-    marker.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`);
-    return p;
+    if (!map || !liveMarker) return;
+    const seg = Math.min(ROUTE.length - 1, Math.max(0, progress * (ROUTE.length - 1)));
+    const i = Math.floor(seg), t = seg - i;
+    const a = ROUTE[i], b = ROUTE[Math.min(i + 1, ROUTE.length - 1)];
+    const lat = a[0] + (b[0] - a[0]) * t, lng = a[1] + (b[1] - a[1]) * t;
+    liveMarker.setLatLng([lat, lng]);
+    return [lat, lng];
+  }
+
+  function initMap() {
+    if (!mapEl || map) return;
+    if (typeof window.L !== 'function') return;
+    map = window.L.map(mapEl, { zoomControl: false, attributionControl: true, scrollWheelZoom: false });
+    map.fitBounds(window.L.latLngBounds(ROUTE).pad(.45));
+    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    window.L.circle(SCHOOL, { radius: 250, color: '#147a64', weight: 2, fillColor: '#147a64', fillOpacity: .08 }).addTo(map).bindTooltip('École Les Papillons · zone de confiance');
+    window.L.circle(HOME, { radius: 200, color: '#ed7d4b', weight: 2, fillColor: '#ed7d4b', fillOpacity: .07 }).addTo(map).bindTooltip('Maison · zone de confiance');
+    window.L.circleMarker(HOME, { radius: 7, color: '#fff', weight: 3, fillColor: '#ed7d4b', fillOpacity: 1 }).addTo(map);
+    window.L.polyline(ROUTE, { color: '#147a64', weight: 4, opacity: .85, dashArray: '6 10' }).addTo(map);
+    trail = window.L.polyline([], { color: '#ed7d4b', weight: 5, opacity: .9 }).addTo(map);
+    liveMarker = window.L.marker(HOME, { icon: liveIcon(), zIndexOffset: 500 }).addTo(map);
+    mapReady = true;
   }
 
   function updateDemo(progress) {
-    pointAt(progress);
+    const p = pointAt(progress);
+    if (p && trail) {
+      const pts = [];
+      const seg = progress * (ROUTE.length - 1);
+      for (let i = 0; i <= Math.floor(seg); i++) pts.push(ROUTE[i]);
+      pts.push(p);
+      trail.setLatLngs(pts);
+    }
     const labels = progress < .12 ? 'Aya quitte la maison' : progress < .82 ? 'Aya est en route vers l’école' : 'Aya arrive à l’école';
     if (sceneLabel) sceneLabel.textContent = labels;
     if (location) {
       const title = progress < .82 ? (progress < .12 ? ' Maison, Cocody' : ' En route vers l’école') : ' École Les Papillons';
-      if (!location.textContent.includes(title)) location.innerHTML = `<span class="presence"></span>${title}`;
+      if (!location.textContent.includes(title)) location.innerHTML = '<span class="presence"></span>' + title;
       if (syncTime) syncTime.textContent = progress < .82 ? 'Trajet en cours · mise à jour à l’instant' : 'Cocody · arrivée à l’instant';
     }
   }
 
   function replayRoute() {
-    if (!path || !marker || playing || reducedMotion) {
-      if (reducedMotion) { pointAt(1); if (sceneLabel) sceneLabel.textContent = 'Aya est arrivée à l’école'; }
-      return;
-    }
-    playing = true;
-    paused = false;
-    updatePlayButton();
-    updateDemo(0);
+    if (!mapReady || playing) return;
+    if (reducedMotion) { updateDemo(1); if (sceneLabel) sceneLabel.textContent = 'Aya est arrivée à l’école'; return; }
+    playing = true; paused = false; updatePlayButton(); updateDemo(0);
     if (!motionAvailable) { updateDemo(1); playing = false; return; }
     routeAnimation = window.Motion.animate(0, 1, {
-      duration: 9,
-      ease: 'linear',
+      duration: 9, ease: 'linear',
       onUpdate: updateDemo,
       onComplete: () => {
         playing = false;
@@ -146,10 +173,8 @@
 
   function togglePause() {
     paused = !paused;
-    if (paused) {
-      if (pendingScene) { window.clearTimeout(pendingScene); pendingScene = null; }
-      routeAnimation?.pause();
-    } else if (playing) routeAnimation?.resume();
+    if (paused) { if (pendingScene) { window.clearTimeout(pendingScene); pendingScene = null; } routeAnimation?.pause(); }
+    else if (playing) routeAnimation?.resume();
     else replayRoute();
     updatePlayButton();
   }
@@ -157,9 +182,7 @@
   document.querySelector('#replay-route')?.addEventListener('click', () => {
     routeAnimation?.stop();
     if (pendingScene) window.clearTimeout(pendingScene);
-    playing = false;
-    paused = false;
-    replayRoute();
+    playing = false; paused = false; replayRoute();
   });
   document.querySelector('.refresh-demo')?.addEventListener('click', (event) => {
     const button = event.currentTarget;
@@ -171,7 +194,8 @@
     if (document.hidden) routeAnimation?.pause();
     else if (!paused) routeAnimation?.resume();
   });
-  if (motionAvailable && !reducedMotion && path) {
-    window.Motion.inView('#demo-map', () => { replayRoute(); }, { margin: '0px 0px -50px 0px' });
-  } else if (path) pointAt(1);
+  if (mapEl) {
+    const boot = () => { initMap(); if (!mapReady) { window.setTimeout(boot, 400); return; } replayRoute(); };
+    boot();
+  }
 })();

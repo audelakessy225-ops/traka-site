@@ -83,3 +83,35 @@
 @media (max-width:820px){.app-grid{grid-template-columns:repeat(4,1fr);padding-top:16px}.app-tile{padding:9px 3px}.photo-grid,.ig-grid{grid-template-columns:repeat(2,1fr)}.contact-strip{gap:7px}}
 @media (max-width:540px){.app-grid{grid-template-columns:repeat(3,1fr)}.date-filter button{padding:7px 8px}.photo-grid,.ig-grid{grid-template-columns:1fr}.bubble{max-width:92%}.panel-block-header span{font-size:9px}}
 @media (prefers-reduced-motion:reduce){.app-tile{transition:none}}
+
+/* ====== DEMO V2.1 — réaliste : photos, vraies icônes, carte Leaflet ====== */
+.avatar-img{display:inline-flex;width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:#e5ede8}
+.avatar.large-img{width:40px;height:40px}
+.contact-strip .avatar-img{width:36px;height:36px}
+.app-tile-icon svg,.shortcut-icon svg,.app-icon svg,.video-thumb svg,.call-dir svg,.site-fav svg{width:60%;height:60%;fill:currentColor;display:block;margin:auto}
+.app-tile-icon{color:#fff}
+.app-tile-icon svg{fill:#fff}
+.app-icon{color:#fff}
+.app-icon svg{fill:#fff}
+.video-thumb svg{fill:#fff}
+.shortcut-icon svg{fill:currentColor}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.photo-grid figure{margin:0;background:#fff;border:1px solid #e3e9e3;border-radius:12px;overflow:hidden}
+.photo-grid img{display:block;width:100%;aspect-ratio:10/7;object-fit:cover}
+.photo-grid figcaption{padding:9px 11px}
+.gps-badge{margin-left:auto}
+#demo-map.leaflet-container{border-radius:13px;z-index:1}
+.demo-map-credit{position:absolute;right:8px;bottom:4px;font-size:8px;color:#5c6f66;background:#ffffffcc;border-radius:6px;padding:2px 6px;z-index:500}
+.route-dots{position:absolute;z-index:600;width:11px;height:11px;border-radius:50%;background:#ed7d4b;border:2.5px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35);pointer-events:none}
+#live-marker{z-index:650}
+.live-dot{position:relative;display:inline-flex;width:16px;height:16px}
+.live-dot span{position:absolute;inset:0;border-radius:50%;background:#ed7d4b;border:2.5px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.live-dot span:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #ed7d4b;animation:liveSignal 2s infinite}
+.zone-circle{position:absolute;z-index:400;border:2px dashed #147a64;background:rgba(20,122,100,.10);border-radius:50%;pointer-events:none}
+.zone-circle.family{border-color:#73566e;background:rgba(115,86,110,.09)}
+.zone-circle.school{border-color:#bd663c;background:rgba(189,102,60,.10)}
+.zone-label{position:absolute;z-index:401;transform:translate(-50%,-50%);background:#fff;border:1px solid #d9e1db;border-radius:8px;padding:3px 8px;font-size:9px;font-weight:700;color:#38554d;white-space:nowrap;box-shadow:0 2px 8px rgba(24,51,45,.12);pointer-events:none}
+.leaflet-control-attribution{font-size:8px!important}
+@media (max-width:820px){.photo-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.photo-grid{grid-template-columns:1fr}}
+#traka-map{position:absolute;inset:0;z-index:1;background:#dfe8e2}
